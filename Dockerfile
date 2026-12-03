@@ -1,11 +1,13 @@
-FROM python:3.10.6-slim
+FROM python:3.12-slim
 
-# Install app
-COPY . /usr/app
 WORKDIR /usr/app
 
-# Install dependencies
-RUN pip install --upgrade pip && pip install -r requirements.txt
+# Install dependencies first, so Docker can cache this layer between code changes
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Run Battlesnake
+# Copy the app
+COPY . .
+
+EXPOSE 8000
 CMD [ "python", "main.py" ]
