@@ -1,6 +1,6 @@
 # Krish's Battlesnake (Python)
 
-![CI](https://github.com/YOUR-USERNAME/battlesnake-python/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Lucifier05/battlesnake-python/actions/workflows/ci.yml/badge.svg)
 
 An AI for [Battlesnake](https://play.battlesnake.com), a multiplayer version of Snake where every snake is controlled by a web server. Each turn, the game engine sends my server the full board as JSON, and my code has about 500 ms to reply with a move: `up`, `down`, `left` or `right`.
 
